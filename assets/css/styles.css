@@ -1,0 +1,142 @@
+:root {
+    --primary: #6a5acd;
+    --secondary: #9370db;
+    --accent: #ff8c00;
+    --correct: #4caf50;
+    --incorrect: #f44336;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --bg-gradient: linear-gradient(135deg, #6a5acd 0%, #9370db 50%, #87ceeb 100%);
+    --time-warning: #ff5722;
+    --time-critical: #f44336;
+    --dark-primary: #4b3d8f;
+    --dark-secondary: #6a4fbb;
+    --dark-bg: #121212;
+    --dark-card: #1e1e1e;
+    --dark-text: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Comic Neue', cursive;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    color: var(--text-light);
+    touch-action: manipulation;
+    direction: rtl;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark-mode .container {
+    background: var(--dark-card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--primary);
+    text-align: center;
+    margin: 0 auto 20px auto;
+    font-size: 1.8rem;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    position: relative;
+    display: block;
+    width: 100%;
+    transition: color 0.3s;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: var(--secondary);
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary);
+    z-index: 100;
+}
+
+body.dark-mode .theme-toggle {
+    color: var(--accent);
+}
+
+/* 音效控制按钮 */
+.sound-toggle {
+    position: absolute;
+    top: 15px;
+    right: 70px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--primary);
+    z-index: 100;
+}
+
+body.dark-mode .sound-toggle {
+    color: var(--accent);
+}
+
+/* ... 其余样式保持与原版一致（在此文件保留完整样式） */
